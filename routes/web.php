@@ -25,16 +25,19 @@ Route::post('/logout', [SahajaIdController::class, 'logout'])->name('logout');
 // User (auth)
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [User\DashboardController::class, 'index'])->name('user.dashboard');
+
+    // GET form: tanpa throttle (cuma tampilan form, aman)
     Route::get('/upload', [User\AppController::class, 'create'])
-        ->middleware('throttle:10,60')
         ->name('user.apps.create');
+    // POST submit: 60 submit/jam (cukup untuk batch upload, tetap anti-spam)
     Route::post('/upload', [User\AppController::class, 'store'])
-        ->middleware('throttle:10,60')
+        ->middleware('throttle:60,60')
         ->name('user.apps.store');
     Route::get('/apps/{id}/edit', [User\AppController::class, 'edit'])
         ->whereNumber('id')
         ->name('user.apps.edit');
     Route::put('/apps/{id}', [User\AppController::class, 'update'])
+        ->middleware('throttle:60,60')
         ->whereNumber('id')
         ->name('user.apps.update');
     Route::delete('/apps/{id}', [User\AppController::class, 'destroy'])
