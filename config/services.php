@@ -35,4 +35,18 @@ return [
         ],
     ],
 
+    'sahaja_id' => [
+        'url'           => env('SAHAJA_ID_URL'),
+        'client_id'     => env('SAHAJA_ID_CLIENT_ID'),
+        'client_secret' => env('SAHAJA_ID_CLIENT_SECRET'),
+        'redirect'      => env('SAHAJA_ID_REDIRECT_URI'),
+    ],
+
+    'tempmail' => [
+        'url'             => env('TEMPMAIL_INTERNAL_URL'),
+        'internal_secret' => env('TEMPMAIL_INTERNAL_SECRET'),
+        'sender_name'     => env('STORE_SENDER_NAME', 'SAHAJA Store Admin'),
+        'sender_email'    => env('STORE_SENDER_EMAIL', 'store@sahaja-ai.my.id'),
+    ],
+
 ];

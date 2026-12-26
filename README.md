@@ -1,66 +1,39 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SAHAJA Store
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Katalog aplikasi Android (APK), Windows (EXE), dan arsip (ZIP) komunitas SAHAJA yang dibangun dengan **Laravel 12**, **SQLite WAL**, **Blade + Alpine.js + Tailwind CSS**, **SSO SAHAJA ID**, dan notifikasi moderasi **TempMail v3.4.1**.
 
-## About Laravel
+- **Domain**: https://store.sahaja-ai.my.id
+- **Model File**: Link-only (`download_url` ke Cloud SAHAJA atau tautan eksternal)
+- **Target Server**: i386 (PHP 8.2.35, 2GB RAM, tanpa Node.js / Docker)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. **Katalog Publik**: Daftar aplikasi `approved`, pencarian, filter kategori, sort (terbaru/populer), tampilan grid/list, halaman detail `/apps/{slug}`, dan redirect unduhan `/apps/{slug}/download` (rate-limit `30/menit`).
+2. **SSO SAHAJA ID**: Login via OAuth2 Authorization Code Flow (`Socialite::driver('sahaja_id')`) + deteksi admin otomatis (`is_admin` dari `/api/user` atau whitelist `STORE_ADMIN_EMAILS`).
+3. **Dashboard Pengguna**: Halaman "Aplikasi Saya" (`/dashboard`), form unggah link (`/upload`, rate-limit `10/jam`), edit (mengubah `download_url` pada app `approved` mengembalikan status ke `pending`), dan soft delete.
+4. **Admin Moderasi**: Dashboard statistik + monitor disk (i386-safe), moderasi Approve / Reject / Take Down / Restore / Hard Delete, audit log persisten, dan daftar pengguna.
+5. **Notifikasi TempMail v3.4.1**: Reject & Take Down mengirim email non-blocking ke inbox `{username}@sahaja-ai.my.id` melalui `/api/internal/ensure-permanent-mailbox` dan `/api/internal/notify`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Pengembangan Lokal (Laptop)
 
-## Learning Laravel
+```powershell
+composer install
+npm install
+npm run build
+php artisan migrate
+php artisan test
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+> **Penting**: Node.js tidak tersedia di server. Selalu jalankan `npm run build` di laptop dan commit folder `public/build` sebelum `git push`.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## SOP Update di Server
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+cd /var/www/sahaja-store
+git pull origin main
+php artisan optimize:clear
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+sudo systemctl reload php8.2-fpm
+```
