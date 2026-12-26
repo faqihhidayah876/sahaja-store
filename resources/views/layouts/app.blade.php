@@ -70,6 +70,9 @@
 
             {{-- Right Actions --}}
             <div class="flex items-center gap-2">
+                {{-- App Launcher (9-dot SAHAJA Suite) --}}
+                @include('partials.app-launcher')
+
                 {{-- Theme Toggle --}}
                 <button
                     type="button"

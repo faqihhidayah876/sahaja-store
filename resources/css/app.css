@@ -316,3 +316,50 @@ body {
 .input-base::placeholder {
     color: var(--muted-2);
 }
+
+/* App Launcher (9-dot SAHAJA Suite) */
+.app-launcher-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.app-launcher-btn:hover {
+    background: var(--surface-3);
+    color: var(--text);
+    border-color: var(--border-2);
+}
+
+.app-launcher-btn.is-open {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.app-launcher-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+}
+
+.app-launcher-item {
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.app-launcher-item:hover {
+    background: var(--surface-2);
+}
+
+.app-launcher-item.is-active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
